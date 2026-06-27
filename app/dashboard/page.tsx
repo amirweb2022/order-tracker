@@ -46,12 +46,12 @@ export default function DashboardPage() {
       {/* هدر */}
       <header className="bg-white border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-lg font-bold text-gray-900">
+          <h1 className="text-2xl font-bold text-gray-900">
             داشبورد مدیریت سفارشات
           </h1>
           <button
             onClick={handleLogout}
-            className="text-sm text-gray-500 hover:text-red-600 transition"
+            className="cursor-pointer px-3 py-1.5 rounded-md hover:scale-95 transition bg-red-100 text-red-600"
           >
             خروج
           </button>
@@ -63,7 +63,7 @@ export default function DashboardPage() {
         <div className="flex justify-end">
           <button
             onClick={() => setShowForm(!showForm)}
-            className="bg-gray-900 text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-gray-800 transition"
+            className="bg-gray-900 text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-gray-800 transition cursor-pointer"
           >
             {showForm ? "× بستن فرم" : "+ افزودن سفارش"}
           </button>

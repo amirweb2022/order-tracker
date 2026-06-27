@@ -26,6 +26,7 @@ type Props = {
 
 export default function OrderTable({ orders, onRefresh }: Props) {
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
   const [editData, setEditData] = useState({
     customer_name: "",
     order_description: "",
@@ -39,8 +40,9 @@ export default function OrderTable({ orders, onRefresh }: Props) {
   const handleDelete = async (id: string, name: string) => {
     if (!confirm(`آیا مطمئن هستید که می‌خواهید سفارش «${name}» را حذف کنید؟`))
       return;
-
+    setLoading(true);
     await fetch(`/api/orders/${id}`, { method: "DELETE" });
+    setLoading(false);
     onRefresh();
   };
 
@@ -53,21 +55,25 @@ export default function OrderTable({ orders, onRefresh }: Props) {
   };
 
   const handleEditSave = async (id: string) => {
+    setLoading(true);
     await fetch(`/api/orders/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(editData),
     });
     setEditingId(null);
+    setLoading(false);
     onRefresh();
   };
   const handleStatusChange = async (id: string, currentStatus: string) => {
     const newStatus = statusSelections[id] ?? currentStatus;
+    setLoading(true);
     await fetch(`/api/orders/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status: newStatus }),
     });
+    setLoading(false);
     onRefresh();
   };
 
@@ -178,9 +184,10 @@ export default function OrderTable({ orders, onRefresh }: Props) {
                         onClick={() =>
                           handleStatusChange(order.id, order.status)
                         }
-                        className="text-xs bg-gray-900 text-white px-3 py-1.5 rounded-lg hover:bg-gray-800 transition whitespace-nowrap"
+                        disabled={loading}
+                        className="text-xs bg-gray-900 text-white px-3 py-1.5 rounded-lg cursor-pointer hover:bg-gray-800 transition whitespace-nowrap"
                       >
-                        تایید
+                        {loading ? "صبر کنید..." : "تایید"}
                       </button>
                     </div>
                   </td>
@@ -193,7 +200,8 @@ export default function OrderTable({ orders, onRefresh }: Props) {
                         navigator.clipboard.writeText(url);
                         alert("لینک کپی شد!");
                       }}
-                      className="text-xs text-blue-600 hover:text-blue-800 underline underline-offset-2 transition"
+                      disabled={loading}
+                      className="text-xs cursor-pointer px-3 py-1.5 bg-blue-50 text-blue-600 hover:scale-95 rounded-md transition"
                     >
                       کپی لینک
                     </button>
@@ -206,12 +214,14 @@ export default function OrderTable({ orders, onRefresh }: Props) {
                         <>
                           <button
                             onClick={() => handleEditSave(order.id)}
-                            className="text-xs text-green-600 hover:text-green-800 font-medium"
+                            disabled={loading}
+                            className="text-xs bg-green-600 text-green-800 px-3 py-1.5 hover:scale-95 font-medium rounded-md"
                           >
-                            ذخیره
+                            {loading ? "صبرکنید..." : "ذخیره"}
                           </button>
                           <button
                             onClick={() => setEditingId(null)}
+                            disabled={loading}
                             className="text-xs text-gray-400 hover:text-gray-600"
                           >
                             لغو
@@ -221,7 +231,8 @@ export default function OrderTable({ orders, onRefresh }: Props) {
                         <>
                           <button
                             onClick={() => handleEdit(order)}
-                            className="text-xs text-gray-600 hover:text-gray-900 font-medium"
+                            disabled={loading}
+                            className="text-xs bg-orange-50 text-orange-600 px-3 py-1.5 rounded-md cursor-pointer hover:scale-95 font-medium"
                           >
                             ویرایش
                           </button>
@@ -229,9 +240,10 @@ export default function OrderTable({ orders, onRefresh }: Props) {
                             onClick={() =>
                               handleDelete(order.id, order.customer_name)
                             }
-                            className="text-xs text-red-500 hover:text-red-700 font-medium"
+                            disabled={loading}
+                            className="text-xs bg-red-50 px-3 py-1.5 text-red-600 hover:scale-95 cursor-pointer font-medium rounded-md"
                           >
-                            حذف
+                            {loading ? "صبرکنید..." : "حذف"}
                           </button>
                         </>
                       )}

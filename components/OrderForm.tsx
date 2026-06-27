@@ -76,7 +76,7 @@ export default function OrderForm({ onSuccess }: { onSuccess: () => void }) {
           <button
             type="submit"
             disabled={loading}
-            className="bg-gray-900 text-white px-6 py-2.5 rounded-xl text-sm font-medium hover:bg-gray-800 transition disabled:opacity-50"
+            className="bg-gray-900 text-white px-6 py-2.5 cursor-pointer rounded-xl text-sm font-medium hover:bg-gray-800 transition disabled:opacity-50"
           >
             {loading ? 'در حال ثبت...' : 'تایید و ثبت سفارش'}
           </button>
