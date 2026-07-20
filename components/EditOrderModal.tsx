@@ -37,19 +37,7 @@ export default function EditOrderModal({
   editData,
   setEditData,
 }: Props) {
-  const [formData, setFormData] = useState({
-    customer_name: "",
-    order_description: "",
-  });
-  useEffect(() => {
-    if (order) {
-      setCustomerName(order.customer_name);
-      setDescription(order.order_description);
-    }
-  }, [order]);
-
   if (!open || !order) return null;
-
   return (
     <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-5">
       <div className="w-full max-w-lg rounded-3xl bg-white p-6">
